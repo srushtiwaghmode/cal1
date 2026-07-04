@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern UI Calculator</title>
+    <style>
+        /* Global Reset and Background */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1e1f23;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Calculator Container */
+        .box {
+            width: 360px;
+            background: #232429;
+            border-radius: 30px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(5, 100px);
+            gap: 15px;
+            justify-content: center;
+            align-content: center;
+            box-shadow: 10px 10px 30px #131416, -10px -10px 30px #2d2e3c;
+        }
+
+        /* Base Styling for All Buttons & Screen */
+        .sbox {
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #232429;
+            border-radius: 20px;
+            box-shadow: 5px 5px 15px #131416, -5px -5px 15px #2d2e3c;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        /* Tactile Button Press Animation */
+        .sbox:active {
+            box-shadow: inset 5px 5px 10px #131416, inset -5px -5px 10px #2d2e3c;
+            transform: scale(0.97);
+        }
+
+        /* Display Screen Specifics */
+        #screen {
+            grid-column: 1 / 5;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 25px;
+            font-size: 36px;
+            color: #00e676;
+            background: #191a1d;
+            box-shadow: inset 4px 4px 10px #0b0c0d, inset -4px -4px 10px #27282d;
+            border-radius: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            cursor: default;
+        }
+
+        /* Mathematical Operator Styling */
+        .sbox[onclick*="'+'"], 
+        .sbox[onclick*="'-'"], 
+        .sbox[onclick*="'*'"], 
+        .sbox[onclick*="'/'"] {
+            color: #ff9100;
+            font-size: 28px;
+        }
+
+        /* Equals Button Highlight */
+        .sbox[onclick*="'='"] {
+            background: linear-gradient(135deg, #00c853, #00b0ff);
+            color: #ffffff;
+            box-shadow: 3px 3px 10px rgba(0, 200, 83, 0.3);
+        }
+        
+        .sbox[onclick*="'='"]:active {
+            box-shadow: inset 3px 3px 10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div class="sbox" id="screen"></div>
+        
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox" onclick="cal('8')">8</div>
+        <div class="sbox" onclick="cal('9')">9</div>
+        <div class="sbox" onclick="cal('/')">/</div>
+        
+        <div class="sbox" onclick="cal('4')">4</div>
+        <div class="sbox" onclick="cal('5')">5</div>
+        <div class="sbox" onclick="cal('6')">6</div>
+        <div class="sbox" onclick="cal('*')">*</div>
+        
+        <div class="sbox" onclick="cal('1')">1</div>
+        <div class="sbox" onclick="cal('2')">2</div>
+        <div class="sbox" onclick="cal('3')">3</div>
+        <div class="sbox" onclick="cal('-')">-</div>
+        
+        <div class="sbox" onclick="cal('0')">0</div>
+        <div class="sbox" onclick="cal('.')">.</div>
+        <div class="sbox" onclick="cal('=')">=</div>
+        <div class="sbox" onclick="cal('+')">+</div>
+    </div>
+
+    <script>
+        function screenupdate(txt) {
+            // Pull text live from the UI instead of relying on a broken global variable cache
+            let screenElement = document.getElementById("screen");
+            screenElement.innerText += txt;
+        }
+
+        function cal(btn) {
+            switch (btn) {
+                case '1': screenupdate('1'); break;
+                case '2': screenupdate('2'); break;
+                case '3': screenupdate('3'); break;
+                case '4': screenupdate('4'); break;
+                case '5': screenupdate('5'); break;
+                case '6': screenupdate('6'); break;
+                case '7': screenupdate('7'); break;
+                case '8': screenupdate('8'); break; // FIXED: Changed '9' to '8'
+                case '9': screenupdate('9'); break; // ADDED missing case for 9
+                case '0': screenupdate('0'); break;
+                case '.': screenupdate('.'); break;
+                case '+': screenupdate('+'); break;
+                case '-': screenupdate('-'); break;
+                case '*': screenupdate('*'); break;
+                case '/': screenupdate('/'); break;
+                case '=':
+                    let temp = document.getElementById("screen").innerText;
+                    if(temp.trim() !== "") {
+                        try {
+                            let result = eval(temp);
+                            document.getElementById("screen").innerText = result;
+                        } catch(e) {
+                            document.getElementById("screen").innerText = "Error";
+                        }
+                    }
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
